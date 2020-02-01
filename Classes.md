@@ -1,6 +1,6 @@
 # Classes
 * Anim
-* BaseClass
+* [BaseClass](https://github.com/TheNormalnij/MTA-dxGUI/wiki/BaseClass)
    * dxConstruction
       * bar
       * button
