@@ -20,7 +20,7 @@
    * list
    * map
    * rectangle
-   * text
+   * [text](https://github.com/TheNormalnij/MTA-dxGUI/wiki/text)
       * textShadowed
    * textLines
 * dxInput
