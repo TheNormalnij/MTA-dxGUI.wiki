@@ -2,7 +2,11 @@
     {
         x = 0, y = 0, -- float, float  position on current render target
         w = 8, h = 8, -- float, float width, height
-        p = 1         -- integer layer
+        p = 1,        -- integer layer
+        stats = {
+        }
+        statusSounds = {
+        }
     } 
 
 # Methods
@@ -38,3 +42,22 @@ Examples:
 return hex color 0xAARRGGBB AA - alpha, RR - red, GG - green, BB - blue
 
     integer color = object:getColor( )
+
+## setAlpha set alpha (0-255)
+    bool status = object:setAlpha( float alpha )
+## getAlpha
+    integer alpha = object:getAlpha( )
+## setPostGUI
+    bool status = object:setPostGUI( bool state )
+## getPostGUI
+    bool status = object:getPostGUI()
+## addAnim
+    table anim_instance = object:addAnim( anim anim [, var var_1, var var_2, ... )
+Example:
+
+    local anim = Anim.find( 'animname' )
+    local loadedAnimInstance = object:addAnim( anim, 1000, false )
+## removeAnim
+    bool status = object:removeAnim( integer index [, string reason ] )
+## updateAnims -- e
+    void object:updateAnims()
