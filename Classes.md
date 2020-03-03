@@ -15,12 +15,12 @@
    * cursor
    * ~~elementRender~~
    * gradient
-   * image
+   * [image](https://github.com/TheNormalnij/MTA-dxGUI/wiki/image)
    * imageSection
    * list
    * map
    * rectangle
-   * [text](https://github.com/TheNormalnij/MTA-dxGUI/wiki/text)
+   * text
       * textShadowed
    * textLines
 * dxInput
