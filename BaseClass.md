@@ -1,3 +1,10 @@
+# Values
+    {
+        x = 0, y = 0, -- float, float  position on current render target
+        w = 8, h = 8, -- float, float width, height
+        p = 1         -- integer layer
+    } 
+
 # Methods
 
 ## subclass
