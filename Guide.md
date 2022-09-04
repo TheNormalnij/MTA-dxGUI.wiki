@@ -1,14 +1,13 @@
 
-
 # Simple start with dxGui
 
 ## Hello world
 
 ```lua
 local HelloWorldConstruction = dxConstruction{ x = 0, y = dxConstruction.screen.h - 30, w = 100, h = 30;
-	objects = {
-		text = { type = 'text', x = 0, y = 0, w = 100, h = 30, text = 'Hello world', alignX = 'center', alignY = 'center' };
-	};
+    objects = {
+        text = { type = 'text', x = 0, y = 0, w = 100, h = 30, text = 'Hello world', alignX = 'center', alignY = 'center' };
+    };
     show = true;
 }
 ```
@@ -34,9 +33,9 @@ Some parameters are optional here. By default every object will be fit into pare
 
 ```lua
 local HelloWorldConstruction = dxConstruction{ x = 0, y = 0, w = 100, h = 30;
-	objects = {
-		text = { type = 'text', x = 0, y = 0, text = 'Hello world', alignX = 'center', alignY = 'center' };
-	};
+    objects = {
+        text = { type = 'text', x = 0, y = 0, text = 'Hello world', alignX = 'center', alignY = 'center' };
+    };
 }
 
 HelloWorldConstruction:setShow(true)
@@ -49,27 +48,27 @@ You can create your own gui classes in `style` table.
 
 ```lua
 local myStyle = {
-	text = {
-		-- This replaces color and font for all texts 
-		font = DxFont( 'fonts/GothaProReg.ttf', 6 );
-		color = 0xFFFFFFFF;
-	};
-	textBigBold = {
-		-- This creates new text class with another font
-		-- Color will be inherited from parent class
-		parent = 'text';
-		font = DxFont( 'HUD/fonts/GothaProBol.ttf', 12 );
-	};
+    text = {
+        -- This replaces color and font for all texts 
+        font = DxFont( 'fonts/GothaProReg.ttf', 6 );
+        color = 0xFFFFFFFF;
+    };
+    textBigBold = {
+        -- This creates new text class with another font
+        -- Color will be inherited from parent class
+        parent = 'text';
+        font = DxFont( 'HUD/fonts/GothaProBol.ttf', 12 );
+    };
 }
 
 local TestGui = dxConstruction{ x = 0, y = 0, w = 100, h = 60;
-	objects = {
-		-- white small text
-		text = { type = 'text', x = 0, y = 0, h = 30, text = 'White small text', alignX = 'center', alignY = 'center' };
-		text2 = { type = 'textBigBold', x = 0, y = 30, h = 30, text = 'White big text', alignX = 'center', alignY = 'center' };
-	};
+    objects = {
+        -- white small text
+        text = { type = 'text', x = 0, y = 0, h = 30, text = 'White small text', alignX = 'center', alignY = 'center' };
+        text2 = { type = 'textBigBold', x = 0, y = 30, h = 30, text = 'White big text', alignX = 'center', alignY = 'center' };
+    };
 
-	style = myStyle;
+    style = myStyle;
 }
 ```
 
@@ -79,12 +78,12 @@ You are able to select layer for your object via `p` param. Next example will dr
 
 ```lua
 local ExampleLayers = dxConstruction{ x = 0, y = dxConstruction.screen.h - 30, w = 100, h = 30;
-	objects = {
+    objects = {
         background = { p = 1, type = 'rectangle', x = 0, y = 0, color = 0xFFFF0000 };
         background2 = { p = 2, type = 'rectangle', x = 2, y = 2, w = 96, h = 26, color = 0xFFFFFFFF };
-		text = { type = 'text', x = 0, y = 0, w = 100, text = 'Hello world', alignX = 'center', alignY = 'center' };
-	};
-	show = true;
+        text = { type = 'text', x = 0, y = 0, w = 100, text = 'Hello world', alignX = 'center', alignY = 'center' };
+    };
+    show = true;
 }
 ```
 
@@ -94,34 +93,34 @@ local ExampleLayers = dxConstruction{ x = 0, y = dxConstruction.screen.h - 30, w
 
 -- Create new animation
 Anim{
-	name = 'updateMoneyText';
+    name = 'updateMoneyText';
 
-	create = function( self, gui )
-		return self
-	end;
+    create = function( self, gui )
+        return self
+    end;
 
-	-- DxGUI calls update function before draw
-	update = function( self, gui )
-		gui:setText( tostring( localPlayer:getMoney() ) .. '$' )
-		return true
-	end;
+    -- DxGUI calls update function before draw
+    update = function( self, gui )
+        gui:setText( tostring( localPlayer:getMoney() ) .. '$' )
+        return true
+    end;
 }
 
 local PlayerHUD = dxConstruction{ x = 0, y = 0, w = 100, h = 30;
-	objects = {
-		moneyText = { type = 'text', x = 0, y = 0, alignX = 'center', alignY = 'center',
-			anims = {
-				{ 'updateMoneyText' };
-			};
-		};
-	};
-	-- You can attach animations for objects and construction
-	-- This example uses animation from library
-	anims = {
-		{ 'softShow', 500 };
-	};
-	style = myStyle;
-	show = false;
+    objects = {
+        moneyText = { type = 'text', x = 0, y = 0, alignX = 'center', alignY = 'center',
+            anims = {
+                { 'updateMoneyText' };
+            };
+        };
+    };
+    -- You can attach animations for objects and construction
+    -- This example uses animation from library
+    anims = {
+        { 'softShow', 500 };
+    };
+    style = myStyle;
+    show = false;
 }
 
 PlayerHUD:setShow(true)
@@ -132,43 +131,43 @@ PlayerHUD:setShow(true)
 ```lua
 
 local windowExampleStyle = {
-	button = {
-		parent = 'button';
-		w = 100;
-		h = 30;
-		objects = {
-			background = { p = 1, type = 'rectangle', x = 0, y = 0 };
-			text = { type = 'text', x = 0, y = 0, alignX = 'center', alignY = 'center' };
-		};
-		stats = {
-			default = { background = { color = 0xFFFFFFFF } };
-			oncursor = { background = { color = 0xFFAA0000 } };
-			clicked = { background = { color = 0xFFFF0000 } };
-		};
-		statusSounds = {
-			clicked = 'click.ogg';
-		}
-	}
+    button = {
+        parent = 'button';
+        w = 100;
+        h = 30;
+        objects = {
+            background = { p = 1, type = 'rectangle', x = 0, y = 0 };
+            text = { type = 'text', x = 0, y = 0, alignX = 'center', alignY = 'center' };
+        };
+        stats = {
+            default = { background = { color = 0xFFFFFFFF } };
+            oncursor = { background = { color = 0xFFAA0000 } };
+            clicked = { background = { color = 0xFFFF0000 } };
+        };
+        statusSounds = {
+            clicked = 'click.ogg';
+        }
+    }
 }
 
 local SmallWindow = dxConstruction{ x = 0, y = 0, w = 150, h = 70;
-	objects = {
+    objects = {
         background = { p = 1, type = 'rectangle', x = 0, y = 0, color = 0xAA000000 };
-		text = { type = 'text', x = 0, y = 0, h = 30, text = 'Hello world', alignX = 'center', alignY = 'center', color = 0xFFFFFFFF };
-		exitButton = { type = 'button', x = 25, y = 30, w = 100, h = 30, text = 'Close' };
-	};
+        text = { type = 'text', x = 0, y = 0, h = 30, text = 'Hello world', alignX = 'center', alignY = 'center', color = 0xFFFFFFFF };
+        exitButton = { type = 'button', x = 25, y = 30, w = 100, h = 30, text = 'Close' };
+    };
 
     style = windowExampleStyle;
 
-	-- Construct window here
+    -- Construct window here
     create = function(self)
-		if not dxConstruction.create( self, true ) then
-			error('Can not create SmallWindow', 3)
-		end
+        if not dxConstruction.create( self, true ) then
+            error('Can not create SmallWindow', 3)
+        end
 
-		self.objects.exitButton.onLeftMouseClick = function()
-			self:close()
-		end;
+        self.objects.exitButton.onLeftMouseClick = function()
+            self:close()
+        end;
 
         return self
     end;
